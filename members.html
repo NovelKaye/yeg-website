@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>メンバー紹介 | Yokosuka eGeneration</title><meta name="description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）のメンバー紹介。"><meta property="og:title" content="メンバー紹介 | Yokosuka eGeneration"><meta property="og:description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）のメンバー紹介。"><meta property="og:type" content="website"><meta property="og:image" content="assets/activity-3.webp"><link rel="icon" href="assets/logo-mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><script defer src="ui.js"></script><script defer src="motion.js"></script></head><body><div class="site-loader" hidden aria-hidden="true"><div class="site-loader-mark"><img src="assets/logo-mark.svg" alt="" width="856" height="385" fetchpriority="high"><span class="site-loader-line"></span></div></div><script>(() => {
+  const loader = document.querySelector('.site-loader');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'yeg-site-intro-shown';
+  if (motion.matches || document.hidden) return;
+
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // In a browser with storage blocked, skip on internal navigation.
+    if (document.referrer.startsWith(location.origin + '/')) return;
+  }
+
+  const root = document.documentElement;
+  const shownAt = performance.now();
+  const minimumDuration = 1450;
+  root.classList.add('site-opening');
+  loader.style.setProperty('--intro-duration', `${minimumDuration}ms`);
+  loader.hidden = false;
+
+  const deadline = setTimeout(close, minimumDuration + 350);
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(close, Math.max(0, minimumDuration - (performance.now() - shownAt)));
+  }, { once: true });
+  document.addEventListener('keydown', skip, { once: true });
+  motion.addEventListener('change', skip, { once: true });
+
+  function skip() {
+    close();
+    loader.remove();
+  }
+
+  function close() {
+    if (!root.classList.contains('site-opening')) return;
+    clearTimeout(deadline);
+    document.removeEventListener('keydown', skip);
+    motion.removeEventListener('change', skip);
+    loader.classList.add('is-leaving');
+    root.classList.remove('site-opening');
+    document.dispatchEvent(new Event('siteintroend'));
+    loader.addEventListener('transitionend', event => {
+      if (event.target === loader && event.propertyName === 'clip-path') loader.remove();
+    });
+    // Remove the overlay even if styles or transition events did not load.
+    setTimeout(() => loader.remove(), 600);
+  }
+})();
+</script><div class="reading-progress" aria-hidden="true"></div><a class="skip" href="#main">本文へ</a><header class="top"><a class="brand" href="index.html" aria-label="Yokosuka eGeneration ホーム"><img src="assets/logo-mark.svg" alt="YeG"><span class="word">Yokosuka <em>e</em>Generation</span></a><button class="toggle" aria-expanded="false" aria-controls="nav">MENU</button><nav class="nav" id="nav" aria-label="メインナビゲーション"><a href="about.html">ABOUT</a><a href="activities.html">ACTIVITIES</a><a href="journal.html">JOURNAL</a><a href="members.html" aria-current="page">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav></header><main id="main"><div class="page-intro"><h1 class="big" data-entrance>MEMBERS<span class="period">.</span></h1><p class="jp" data-entrance>メンバー紹介</p></div>
+<div class="wrap split members member-directory">
+  <div class="member-rosters">
+    <section class="member-group" id="officers" aria-labelledby="officers-title">
+      <h2 class="member-group-title" id="officers-title">役員</h2>
+      <div class="roster" data-stagger>
+        <button class="person" aria-controls="member-0" aria-pressed="true">
+          <img src="assets/member-poyo.webp" alt="" width="512" height="512"><span>ぽよ<span class="person-role">代表</span></span>
+        </button>
+        <button class="person" aria-controls="member-1" aria-pressed="false">
+          <img src="assets/member-novel.webp" alt="" width="512" height="512"><span>NovelKaye<span class="person-role">副代表</span></span>
+        </button>
+        <button class="person" aria-controls="member-2" aria-pressed="false">
+          <img src="assets/member-tellu.webp" alt="" width="512" height="512"><span>テルル<span class="person-role">技術統括</span></span>
+        </button>
+        <button class="person" aria-controls="member-3" aria-pressed="false">
+          <img src="assets/member-yoruha.webp" alt="" width="512" height="512"><span>ダッキー<span class="person-role">フロア統括</span></span>
+        </button>
+        <button class="person" aria-controls="member-4" aria-pressed="false">
+          <img src="assets/member-emiria.webp" alt="" width="512" height="512"><span>Emiria<span class="person-role">広報・クリエイティブ統括</span></span>
+        </button></div>
+    </section>
+    <section class="member-group" id="staff" aria-labelledby="staff-title">
+      <h2 class="member-group-title" id="staff-title">スタッフ</h2>
+      <div class="roster" data-stagger>
+        <button class="person" aria-controls="staff-0" aria-pressed="false">
+          <img src="assets/member-senku.webp" alt="" width="512" height="512"><span>SENKU<span class="person-role">制作主務</span></span>
+        </button>
+        <button class="person" aria-controls="staff-1" aria-pressed="false">
+          <img src="assets/member-hara.webp" alt="" width="512" height="512"><span>HARA<span class="person-role">運営主務</span></span>
+        </button></div>
+    </section></div>
+  <div class="profile-stack" aria-live="polite">
+        <article class="person-detail" id="member-0">
+          <span class="label">代表</span>
+          <h2 class="profile-name" tabindex="-1">ぽよ</h2>
+          <p>佐藤 翔</p>
+          <ul class="member-socials" aria-label="ぽよのSNS"><li><a href="https://x.com/qqmrdn"><strong>X</strong><span>@qqmrdn</span></a></li><li><a href="https://www.twitch.tv/poyodayoo"><strong>Twitch</strong><span>poyodayoo</span></a></li></ul>
+          <h3>横須賀の若者と創る、esportsの未来。</h3>
+          <p class="copy">「Yokosuka e-Sports Project」を通じてesportsの魅力を知った学生として、横須賀のesports文化の発展に貢献したいと思い活動を始めました。<br><br>esportsを通じて人と人が繋がれる場所をつくり、もっと多くの学生たちにesportsへ興味を持ってもらえる環境を広げていきたいです。</p>
+        <details class="more">
+          <summary>プロフィール・実績</summary>
+          <p class="copy">実績：横須賀市スカラーシップ 第1期生 / 第1回・第2回スカリンピック運営（主催） / Yokosuka Summer Festa 2025運営 / 第6回 Yokosuka e-Sports cup スタッフ / 第4回 Yokosuka town club cup スタッフ / TOKYO GAME SHOW 2025 横須賀ブーススタッフ<br>好きなゲーム：VALORANT / EAFC<br>出身高校：神奈川県立津久井浜高等学校</p>
+        </details>
+        </article>
+        <article class="person-detail" id="member-1" hidden>
+          <span class="label">副代表</span>
+          <h2 class="profile-name" tabindex="-1">NovelKaye</h2>
+          <p>津山 陸</p>
+          <ul class="member-socials" aria-label="NovelKayeのSNS"><li><a href="https://x.com/NovelKaye"><strong>X</strong><span>@NovelKaye</span></a></li><li><a href="https://www.youtube.com/@novelkaye"><strong>YouTube</strong><span>@novelkaye</span></a></li></ul>
+          <h3>横須賀から、esportsを&quot;当たり前&quot;の文化へ。</h3>
+          <p class="copy">esportsを通じて出会った仲間や経験をきっかけに、横須賀でもeスポーツが当たり前に楽しめる環境をつくりたいと思いました。<br><br>横須賀からesportsの魅力を発信し、eスポーツが当たり前にある文化を広げていきたいです。</p>
+        <details class="more">
+          <summary>プロフィール・実績</summary>
+          <p class="copy">実績：増上寺七夕祭り和紙キャンドルナイト2023スタッフ / 第1回スカリンピック運営（esports×スポーツ大会） / Yokosuka Summer Festa 2025主催（esports大会） / 第2回スカリンピック運営<br>好きなゲーム：VALORANT / LoL / ARK / Geoguessr</p>
+        </details>
+        </article>
+        <article class="person-detail" id="member-2" hidden>
+          <span class="label">技術統括</span>
+          <h2 class="profile-name" tabindex="-1">テルル</h2>
+          <p>山崎 陸徠</p>
+          <ul class="member-socials" aria-label="テルルのSNS"><li><a href="https://x.com/tellurium_rrr"><strong>X</strong><span>@tellurium_rrr</span></a></li></ul>
+          <h3>esportsの感動を、もっと多くの人へ届けたい。</h3>
+          <p class="copy">横須賀で行われてきた大会開催やコミュニティ運営を見て、「自分も運営する側として関わりたい」という思いからこの団体での活動を始めました。<br><br>esportsを通じて高校の枠を超えたつながりと感動が生まれる現場を見てきたからこそ、これから横須賀で生まれるesportsの感動を、より多くの人に届けていきたいと思っています。<br><br>「esportsといえば横須賀」と言ってもらえるよう、事務・広報の両面から団体を支えていきます。</p>
+        <details class="more">
+          <summary>プロフィール・実績</summary>
+          <p class="copy">実績：花火大会にて花火の打ち上げ / 本WEBサイトを作成 / 業務用アプリの開発 / 情報支援用WEBの作成<br>資格：煙火消費保安手帳 / 基本情報技術者 / ITパスポート / 文章入力スピード認定試験 1級<br>好きなゲーム：VALORANT / タイピング<br>出身高校：湘南学院高等学校 サイエンスコース<br>在学：湘南工科大学</p>
+        </details>
+        </article>
+        <article class="person-detail" id="member-3" hidden>
+          <span class="label">フロア統括</span>
+          <h2 class="profile-name" tabindex="-1">ダッキー</h2>
+          <p>川崎 学</p>
+          <ul class="member-socials" aria-label="ダッキーのSNS"><li><a href="https://x.com/DuckyOverRice77"><strong>X</strong><span>@DuckyOverRice77</span></a></li></ul>
+          <h3>esportsをより深く、より楽しく。</h3>
+          <p class="copy">esportsで多くの人と交流する中で「上手くなりたい」「新しいものに触れてみたい」という思いを感じ、自分でも力になれることを考え団体の一員として活動しようと決めました。<br><br>色々なジャンルのesportsの紹介・宣伝や、競技として上達するための企画を考案・実施することで、周りの人たちが感じているesportsの楽しみを縦にも横にも広げていくことを目標に活動していきます。</p>
+        <details class="more">
+          <summary>プロフィール・実績</summary>
+          <p class="copy">実績：第2回スカリンピック運営<br>好きなゲーム：VALORANT / Street Fighter 6 / NieRシリーズ<br>出身高校：神奈川県立追浜高等学校</p>
+        </details>
+        </article>
+        <article class="person-detail" id="member-4" hidden>
+          <span class="label">広報・クリエイティブ統括</span>
+          <h2 class="profile-name" tabindex="-1">Emiria</h2>
+          <p>上堀 心和</p>
+          <ul class="member-socials" aria-label="EmiriaのSNS"><li><a href="https://x.com/emiria_1126"><strong>X</strong><span>@emiria_1126</span></a></li><li><a href="https://www.tiktok.com/@emiriafn1126"><strong>TikTok</strong><span>@emiriafn1126</span></a></li></ul>
+          <h3>女性でも、本気でesportsに挑戦できる場を。</h3>
+          <p class="copy">横須賀市スカラーシップの第3期生として活動する中で、esportsが性別に関係なく誰でも本気で挑戦できる競技だということを実感してきました。<br><br>大会や練習を重ねるうちに、「自分が活躍することで後に続く女性プレイヤーの背中を押せる」という使命感が芽生えています。<br><br>プレイヤーとして成長しながら、クリエイティブ面から団体の発信力を高め、esportsの魅力をより多くの人に伝えていきます。</p>
+        <details class="more">
+          <summary>プロフィール・実績</summary>
+          <p class="copy">実績：横須賀市スカラーシップ 第3期生<br>好きなゲーム：VALORANT / Fortnite / Splatoon 3<br>出身高校：神奈川県立津久井浜高等学校</p>
+        </details>
+        </article>
+        <article class="person-detail" id="staff-0" hidden>
+          <span class="label">制作主務</span>
+          <h2 class="profile-name" tabindex="-1">SENKU</h2>
+          <p>宮澤咲人</p>
+          <ul class="member-socials" aria-label="SENKUのSNS"><li><a href="https://x.com/SENKUTwitch"><strong>X</strong><span>@SENKUTwitch</span></a></li><li><a href="https://www.twitch.tv/senku1216"><strong>Twitch</strong><span>senku1216</span></a></li></ul>
+          <p class="copy">eスポーツを通じて、人と人がつながり、新たな可能性が生まれる環境をつくりたいと考えています。制作主務として、YeGの活動や魅力をより多くの方に届けられるよう、積極的に挑戦していきます。</p>
+        </article>
+        <article class="person-detail" id="staff-1" hidden>
+          <span class="label">運営主務</span>
+          <h2 class="profile-name" tabindex="-1">HARA</h2>
+          <p>石原粋之介</p>
+          <ul class="member-socials" aria-label="HARAのSNS"><li><a href="https://x.com/Haupt02"><strong>X</strong><span>@Haupt02</span></a></li></ul>
+          <p class="copy">eスポーツは、ただのゲームではなく、仲間と協力し、考え、人と関わる経験ができる場所です。さまざまな人が、学校や世代の垣根を超えて本気で競い合い、つながれる場を、運営主務として横須賀からもっと届けられるよう取り組んでいきます。</p>
+        </article></div>
+</div></main><footer class="foot"><a href="index.html"><img src="assets/logo-mark.svg" alt="YeG ホーム"></a><nav aria-label="フッター"><a href="about.html">ABOUT</a><a href="activities.html">ACTIVITIES</a><a href="journal.html">JOURNAL</a><a href="members.html" aria-current="page">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav><small>© Yokosuka eGeneration</small></footer></body></html>

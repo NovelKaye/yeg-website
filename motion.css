@@ -1,0 +1,176 @@
+.reading-progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--coral);
+  pointer-events: none;
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+
+.hero .chapters a { border-color: var(--line); }
+.hero .chapters a[aria-current="location"] { border-color: var(--coral); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) {
+    animation: page-out 180ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 420ms cubic-bezier(.22, .8, .24, 1) both;
+  }
+
+  @keyframes page-out {
+    to { opacity: 0; transform: translateY(-14px); }
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; clip-path: inset(28% 0 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+
+  [data-entrance] {
+    animation: title-reveal 620ms cubic-bezier(.22, .75, .25, 1) both;
+  }
+
+  .page-intro p[data-entrance] { animation-delay: 100ms; }
+
+  @keyframes title-reveal {
+    from { clip-path: inset(0 0 100%); opacity: 0; translate: 0 26px; }
+    to { clip-path: inset(0); opacity: 1; translate: 0 0; }
+  }
+
+  .hero-model {
+    translate: 0 calc(var(--hero-progress, 0) * 11vh);
+    scale: calc(1 + var(--hero-progress, 0) * .13);
+  }
+
+  .hero .mission, .hero .mantra {
+    translate: 0 calc(var(--hero-progress, 0) * -8vh);
+  }
+
+  .hero .disc {
+    translate: calc(var(--hero-progress, 0) * 4vw) calc(var(--hero-progress, 0) * 14vh);
+    scale: calc(1 + var(--hero-progress, 0) * .24);
+  }
+
+  .about-hero-image [data-parallax] {
+    transform: translateY(calc(var(--photo-progress, 0) * 4%)) scale(1.09);
+  }
+
+  .tile summary > b, .tile summary > .tile-name {
+    transition: translate 420ms cubic-bezier(.22, .75, .25, 1);
+  }
+
+  .tile:is(:hover, :focus-within, [open]) summary > b,
+  .tile:is(:hover, :focus-within, [open]) summary > .tile-name {
+    translate: 0 -10px;
+  }
+
+  .tile:hover img, .tile[open] img { transform: scale(1.13); }
+
+  .person:hover img, .person:focus-visible img {
+    transform: perspective(500px) rotateY(-12deg) rotateX(7deg) translateY(-9px) scale(1.06);
+  }
+
+  .person[aria-pressed="true"] img {
+    transform: perspective(500px) rotateY(-6deg) translateY(-5px);
+  }
+
+  .journal-art img {
+    translate: calc(var(--story-offset, 0) * 7%) 0;
+    scale: 1.16;
+  }
+
+  .journal-dialog[open] {
+    animation: journal-dialog-in 370ms cubic-bezier(.22, .8, .24, 1) both;
+  }
+
+  @keyframes journal-dialog-in {
+    from { opacity: 0; transform: translateY(36px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 680px) {
+    .hero-model {
+      translate: 0 calc(var(--hero-progress, 0) * 2vh);
+      scale: calc(1 + var(--hero-progress, 0) * .05);
+    }
+    .hero .mission, .hero .mantra { translate: 0; }
+    .hero .disc { translate: 0 calc(var(--hero-progress, 0) * 6vh); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-loader:not([hidden]) {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #151515;
+    color: #fff;
+    clip-path: inset(0);
+    transition: clip-path .46s cubic-bezier(.72, 0, .22, 1);
+  }
+
+  .site-loader-mark {
+    display: grid;
+    gap: 26px;
+    width: clamp(96px, 14vw, 184px);
+    transition: transform .46s cubic-bezier(.72, 0, .22, 1), opacity .28s ease;
+    animation: intro-mark-in .42s cubic-bezier(.22, .75, .25, 1) both;
+  }
+
+  .site-loader-mark img {
+    width: 100%;
+    height: auto;
+    filter: invert(1);
+  }
+
+  .site-loader-line {
+    height: 2px;
+    background: #fff3;
+  }
+
+  .site-loader-line::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--coral);
+    transform-origin: left;
+    animation: intro-line-in var(--intro-duration) cubic-bezier(.35, .15, .65, .9) both;
+  }
+
+  .site-loader.is-leaving {
+    clip-path: inset(0 0 100%);
+    pointer-events: none;
+  }
+
+  .site-loader.is-leaving .site-loader-mark {
+    transform: translateY(-36px);
+    opacity: 0;
+  }
+
+  .site-opening .hero .mission, .site-opening .hero .mantra,
+  .site-opening .hero .disc, .site-opening [data-entrance] {
+    animation-play-state: paused;
+  }
+
+  @keyframes intro-mark-in {
+    from { opacity: 0; translate: 0 13px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes intro-line-in {
+    from { transform: scaleX(.03); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader { display: none; }
+}

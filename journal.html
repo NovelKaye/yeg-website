@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>活動実績・ブログ | Yokosuka eGeneration</title><meta name="description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）の活動実績・ブログ。"><meta property="og:title" content="活動実績・ブログ | Yokosuka eGeneration"><meta property="og:description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）の活動実績・ブログ。"><meta property="og:type" content="website"><meta property="og:image" content="assets/activity-3.webp"><link rel="icon" href="assets/logo-mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="journal.css"><script defer src="ui.js"></script><script defer src="motion.js"></script></head><body><div class="site-loader" hidden aria-hidden="true"><div class="site-loader-mark"><img src="assets/logo-mark.svg" alt="" width="856" height="385" fetchpriority="high"><span class="site-loader-line"></span></div></div><script>(() => {
+  const loader = document.querySelector('.site-loader');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'yeg-site-intro-shown';
+  if (motion.matches || document.hidden) return;
+
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // In a browser with storage blocked, skip on internal navigation.
+    if (document.referrer.startsWith(location.origin + '/')) return;
+  }
+
+  const root = document.documentElement;
+  const shownAt = performance.now();
+  const minimumDuration = 1450;
+  root.classList.add('site-opening');
+  loader.style.setProperty('--intro-duration', `${minimumDuration}ms`);
+  loader.hidden = false;
+
+  const deadline = setTimeout(close, minimumDuration + 350);
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(close, Math.max(0, minimumDuration - (performance.now() - shownAt)));
+  }, { once: true });
+  document.addEventListener('keydown', skip, { once: true });
+  motion.addEventListener('change', skip, { once: true });
+
+  function skip() {
+    close();
+    loader.remove();
+  }
+
+  function close() {
+    if (!root.classList.contains('site-opening')) return;
+    clearTimeout(deadline);
+    document.removeEventListener('keydown', skip);
+    motion.removeEventListener('change', skip);
+    loader.classList.add('is-leaving');
+    root.classList.remove('site-opening');
+    document.dispatchEvent(new Event('siteintroend'));
+    loader.addEventListener('transitionend', event => {
+      if (event.target === loader && event.propertyName === 'clip-path') loader.remove();
+    });
+    // Remove the overlay even if styles or transition events did not load.
+    setTimeout(() => loader.remove(), 600);
+  }
+})();
+</script><div class="reading-progress" aria-hidden="true"></div><a class="skip" href="#main">本文へ</a><header class="top"><a class="brand" href="index.html" aria-label="Yokosuka eGeneration ホーム"><img src="assets/logo-mark.svg" alt="YeG"><span class="word">Yokosuka <em>e</em>Generation</span></a><button class="toggle" aria-expanded="false" aria-controls="nav">MENU</button><nav class="nav" id="nav" aria-label="メインナビゲーション"><a href="about.html">ABOUT</a><a href="activities.html">ACTIVITIES</a><a href="journal.html" aria-current="page">JOURNAL</a><a href="members.html">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav></header><main id="main"><div class="page-intro"><h1 class="big" data-entrance>JOURNAL<span class="period">.</span></h1><p class="jp" data-entrance>活動実績・ブログ</p></div><div id="journal-gallery"></div><script defer src="journal.js"></script></main><footer class="foot"><a href="index.html"><img src="assets/logo-mark.svg" alt="YeG ホーム"></a><nav aria-label="フッター"><a href="about.html">ABOUT</a><a href="activities.html">ACTIVITIES</a><a href="journal.html" aria-current="page">JOURNAL</a><a href="members.html">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav><small>© Yokosuka eGeneration</small></footer></body></html>

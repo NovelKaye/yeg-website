@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>活動内容 | Yokosuka eGeneration</title><meta name="description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）の活動内容。"><meta property="og:title" content="活動内容 | Yokosuka eGeneration"><meta property="og:description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）の活動内容。"><meta property="og:type" content="website"><meta property="og:image" content="assets/activity-3.webp"><link rel="icon" href="assets/logo-mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><script defer src="ui.js"></script><script defer src="motion.js"></script></head><body><div class="site-loader" hidden aria-hidden="true"><div class="site-loader-mark"><img src="assets/logo-mark.svg" alt="" width="856" height="385" fetchpriority="high"><span class="site-loader-line"></span></div></div><script>(() => {
+  const loader = document.querySelector('.site-loader');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'yeg-site-intro-shown';
+  if (motion.matches || document.hidden) return;
+
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // In a browser with storage blocked, skip on internal navigation.
+    if (document.referrer.startsWith(location.origin + '/')) return;
+  }
+
+  const root = document.documentElement;
+  const shownAt = performance.now();
+  const minimumDuration = 1450;
+  root.classList.add('site-opening');
+  loader.style.setProperty('--intro-duration', `${minimumDuration}ms`);
+  loader.hidden = false;
+
+  const deadline = setTimeout(close, minimumDuration + 350);
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(close, Math.max(0, minimumDuration - (performance.now() - shownAt)));
+  }, { once: true });
+  document.addEventListener('keydown', skip, { once: true });
+  motion.addEventListener('change', skip, { once: true });
+
+  function skip() {
+    close();
+    loader.remove();
+  }
+
+  function close() {
+    if (!root.classList.contains('site-opening')) return;
+    clearTimeout(deadline);
+    document.removeEventListener('keydown', skip);
+    motion.removeEventListener('change', skip);
+    loader.classList.add('is-leaving');
+    root.classList.remove('site-opening');
+    document.dispatchEvent(new Event('siteintroend'));
+    loader.addEventListener('transitionend', event => {
+      if (event.target === loader && event.propertyName === 'clip-path') loader.remove();
+    });
+    // Remove the overlay even if styles or transition events did not load.
+    setTimeout(() => loader.remove(), 600);
+  }
+})();
+</script><div class="reading-progress" aria-hidden="true"></div><a class="skip" href="#main">本文へ</a><header class="top"><a class="brand" href="index.html" aria-label="Yokosuka eGeneration ホーム"><img src="assets/logo-mark.svg" alt="YeG"><span class="word">Yokosuka <em>e</em>Generation</span></a><button class="toggle" aria-expanded="false" aria-controls="nav">MENU</button><nav class="nav" id="nav" aria-label="メインナビゲーション"><a href="about.html">ABOUT</a><a href="activities.html" aria-current="page">ACTIVITIES</a><a href="journal.html">JOURNAL</a><a href="members.html">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav></header><main id="main"><div class="page-intro"><h1 class="big" data-entrance>ACTIVITIES<span class="period">.</span></h1><p class="jp" data-entrance>活動内容</p></div><section class="wrap mosaic" data-stagger aria-label="6つの活動">
+    <details class="tile" id="activity-1">
+      <summary>
+        <img src="assets/activity-3.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">行政・企業との連携</span>
+        <b lang="en">PARTNERSHIPS</b>
+      </summary>
+      <div class="tile-detail">
+        <p>横須賀市と連携し、持続可能なesports振興の仕組みを構築。</p>
+        <a class="small-link" href="contact.html">連携・協力について相談する</a>
+      </div>
+    </details>
+    <details class="tile" id="activity-2">
+      <summary>
+        <img src="assets/activity-2.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">大会・イベントの企画・開催</span>
+        <b lang="en">EVENTS</b>
+      </summary>
+      <div class="tile-detail">
+        <p>地域の若者が気軽に参加できる大会や体験イベントを企画。ネット上だけでなくリアルでの活動も行います。</p>
+        <a class="small-link" href="journal.html#yesf-2026">YeSF 2026の開催記録</a>
+      </div>
+    </details>
+    <details class="tile" id="activity-3">
+      <summary>
+        <img src="assets/activity-1.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">オンラインコミュニティの運営</span>
+        <b lang="en">COMMUNITY</b>
+      </summary>
+      <div class="tile-detail">
+        <p>Discord上の横須賀市高校交流サーバーをはじめとするオンラインコミュニティを継続的に運営・発展させ、地域や学校の枠を超えたつながりを創出します。</p>
+        <a class="small-link" href="journal.html#high-school-welcome">新入生歓迎会の記録</a>
+      </div>
+    </details>
+    <details class="tile" id="activity-4">
+      <summary>
+        <img src="assets/activity-4.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">次世代育成プログラム</span>
+        <b lang="en">EDUCATION</b>
+      </summary>
+      <div class="tile-detail">
+        <p>若い世代がesportsを通じてスキルを磨き、esports業界に触れることで将来の選択肢となる知見を広げます。</p>
+        <a class="small-link" href="https://note.com/yokosuka_egen/n/n231f11862a13">コーチングのレポートを読む</a>
+      </div>
+    </details>
+    <details class="tile" id="activity-5">
+      <summary>
+        <img src="assets/activity-0.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">学校・教育機関への訪問</span>
+        <b lang="en">SCHOOL VISITS</b>
+      </summary>
+      <div class="tile-detail">
+        <p>小・中・高校を対象に部活支援を行います。esportsに触れる機会、競技での技術向上を提供します。</p>
+        <a class="small-link" href="contact.html">学校訪問について相談する</a>
+      </div>
+    </details>
+    <details class="tile" id="activity-6">
+      <summary>
+        <img src="assets/yeg-exhibition.webp" alt="" loading="lazy">
+        <span class="tile-toggle" aria-hidden="true"></span>
+        <span class="tile-name">情報発信・調査研究</span>
+        <b lang="en">RESEARCH</b>
+      </summary>
+      <div class="tile-detail">
+        <p>esportsに関する最新情報の収集・発信を行い、地域の皆さまが正しい知識を持てるよう努めます。</p>
+        <a class="small-link" href="https://note.com/yokosuka_egen">公式noteの記事一覧</a>
+      </div>
+    </details></section></main><footer class="foot"><a href="index.html"><img src="assets/logo-mark.svg" alt="YeG ホーム"></a><nav aria-label="フッター"><a href="about.html">ABOUT</a><a href="activities.html" aria-current="page">ACTIVITIES</a><a href="journal.html">JOURNAL</a><a href="members.html">MEMBERS</a><a href="contact.html" class="cta">CONTACT</a></nav><small>© Yokosuka eGeneration</small></footer></body></html>
