@@ -1,3 +1,7 @@
+if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.html')) {
+  history.replaceState(history.state, '', './' + location.search + location.hash);
+}
+
 const menu = document.querySelector('.toggle');
 const nav = document.querySelector('.nav');
 function setMenu(open) {
