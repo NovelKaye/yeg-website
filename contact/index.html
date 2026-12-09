@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>お問い合わせ | Yokosuka eGeneration</title><meta name="description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）のお問い合わせ。"><meta property="og:title" content="お問い合わせ | Yokosuka eGeneration"><meta property="og:description" content="eスポーツで、横須賀の次世代を育てる。横須賀を拠点に活動する学生団体 Yokosuka eGeneration（YeG）のお問い合わせ。"><meta property="og:type" content="website"><meta property="og:image" content="assets/activity-3.webp"><link rel="icon" href="../assets/logo-mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="../contact.css"><script defer src="../ui.js"></script><script defer src="../motion.js"></script><script defer src="../contact.js"></script><link rel="canonical" href="https://yokosukaegeneration.com/contact/"></head><body><div class="site-loader" hidden aria-hidden="true"><div class="site-loader-mark"><img src="../assets/logo-mark.svg" alt="" width="856" height="385" fetchpriority="high"><span class="site-loader-line"></span></div></div><script>(() => {
+  const loader = document.querySelector('.site-loader');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'yeg-site-intro-shown';
+  if (motion.matches || document.hidden) return;
+
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    // In a browser with storage blocked, skip on internal navigation.
+    if (document.referrer.startsWith(location.origin + '/')) return;
+  }
+
+  const root = document.documentElement;
+  const shownAt = performance.now();
+  const minimumDuration = 1450;
+  root.classList.add('site-opening');
+  loader.style.setProperty('--intro-duration', `${minimumDuration}ms`);
+  loader.hidden = false;
+
+  const deadline = setTimeout(close, minimumDuration + 350);
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(close, Math.max(0, minimumDuration - (performance.now() - shownAt)));
+  }, { once: true });
+  document.addEventListener('keydown', skip, { once: true });
+  motion.addEventListener('change', skip, { once: true });
+
+  function skip() {
+    close();
+    loader.remove();
+  }
+
+  function close() {
+    if (!root.classList.contains('site-opening')) return;
+    clearTimeout(deadline);
+    document.removeEventListener('keydown', skip);
+    motion.removeEventListener('change', skip);
+    loader.classList.add('is-leaving');
+    root.classList.remove('site-opening');
+    document.dispatchEvent(new Event('siteintroend'));
+    loader.addEventListener('transitionend', event => {
+      if (event.target === loader && event.propertyName === 'clip-path') loader.remove();
+    });
+    // Remove the overlay even if styles or transition events did not load.
+    setTimeout(() => loader.remove(), 600);
+  }
+})();
+</script><div class="reading-progress" aria-hidden="true"></div><a class="skip" href="#main">本文へ</a><header class="top"><a class="brand" href="../" aria-label="Yokosuka eGeneration ホーム"><img src="../assets/logo-mark.svg" alt="YeG"><span class="word">Yokosuka <em>e</em>Generation</span></a><button class="toggle" aria-expanded="false" aria-controls="nav">MENU</button><nav class="nav" id="nav" aria-label="メインナビゲーション"><a href="../about/">ABOUT</a><a href="../activities/">ACTIVITIES</a><a href="../journal/">JOURNAL</a><a href="../members/">MEMBERS</a><a href="../contact/" aria-current="page" class="cta">CONTACT</a></nav></header><main id="main"><div class="page-intro"><h1 class="big" data-entrance>CONTACT<span class="period">.</span></h1><p class="jp" data-entrance>お問い合わせ</p></div>
+<section class="wrap contact-layout">
+  <div>
+    <h2 class="section-title">GET IN<br>TOUCH<span class="period">.</span></h2>
+    <p class="copy">学校訪問、取材、協賛や連携のご相談は、メールでお問い合わせください。</p>
+  </div>
+  <div class="contacts" role="group" aria-label="公式SNS・メール">
+    <a class="contact-card" href="https://x.com/Yokosuka_eGen">
+      <span class="contact-face">
+        <svg class="contact-icon contact-icon--x" viewBox="0 0 24 24" width="56" height="56"
+             aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.492h2.039L6.488 3.24H4.3l13.31 17.405Z"/></svg>
+        <span class="contact-card-text"><b>X</b><small>@Yokosuka_eGen</small></span>
+      </span>
+    </a>
+    <a class="contact-card" href="https://www.instagram.com/yokosuka_egen/?hl=ja">
+      <span class="contact-face">
+        <svg class="contact-icon contact-icon--instagram" viewBox="0 0 24 24" width="56" height="56"
+             aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>
+        <span class="contact-card-text"><b>Instagram</b><small>@yokosuka_egen</small></span>
+      </span>
+    </a>
+    <a class="contact-card" href="https://www.youtube.com/channel/UCBBUEw_rtFROro70c-mUfQQ">
+      <span class="contact-face">
+        <svg class="contact-icon contact-icon--youtube" viewBox="0 0 24 24" width="56" height="56"
+             aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6l6.2-3.6-6.2-3.6v7.2Z"/></svg>
+        <span class="contact-card-text"><b>YouTube</b><small>公式チャンネル</small></span>
+      </span>
+    </a>
+    <a class="contact-card" href="mailto:yokosuka.es.jp@gmail.com">
+      <span class="contact-face">
+        <svg class="contact-icon contact-icon--email" viewBox="0 0 24 24" width="56" height="56"
+             aria-hidden="true" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 7.8 6a2 2 0 0 0 2.4 0L21 6"/></svg>
+        <span class="contact-card-text"><b>Email</b><small>yokosuka.es.jp@gmail.com</small></span>
+      </span>
+    </a></div></section></main><footer class="foot"><a href="../"><img src="../assets/logo-mark.svg" alt="YeG ホーム"></a><nav aria-label="フッター"><a href="../about/">ABOUT</a><a href="../activities/">ACTIVITIES</a><a href="../journal/">JOURNAL</a><a href="../members/">MEMBERS</a><a href="../contact/" aria-current="page" class="cta">CONTACT</a></nav><small>© Yokosuka eGeneration</small></footer></body></html>
