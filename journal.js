@@ -1,6 +1,7 @@
 (() => {
   const root = document.querySelector('#journal-gallery');
   if (!root) return;
+  const siteRoot = new URL('./', document.currentScript.src);
   const noteURL = 'https://note.com/yokosuka_egen';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function element(tag, className, label) {
@@ -27,14 +28,19 @@
     }
     const media = element('div', 'journal-art');
     const image = element('img');
-    const backup = entry.url?.endsWith('n646f22cc70ef') ? 'assets/journal-yec.webp' : 'assets/journal-brand.webp';
+    const backupPath = entry.url?.endsWith('n646f22cc70ef') ? 'assets/journal-yec.webp' : 'assets/journal-brand.webp';
+    const backup = new URL(backupPath, siteRoot).href;
     media.style.backgroundImage = 'url(' + backup + ')';
     image.alt = '';
     image.loading = 'lazy';
     image.width = 800;
     image.height = 470;
     image.addEventListener('error', () => { image.src = backup; }, {once:true});
-    image.src = entry.thumbnail || backup;
+    try {
+      image.src = new URL(entry.thumbnail || backup, siteRoot).href;
+    } catch {
+      image.src = backup;
+    }
     media.append(image);
     const info = element('div', 'journal-story-text');
     const meta = element('div', 'journal-story-meta');
@@ -56,7 +62,7 @@
     const links = element('div', 'journal-record-links');
     if (entry.siteUrl) {
       const eventSite = element('a', 'journal-official', 'YeSF 2026 特設サイトを見る');
-      eventSite.href = entry.siteUrl;
+      eventSite.href = new URL(entry.siteUrl, siteRoot).href;
       links.append(eventSite);
     }
     if (entry.url) {
@@ -124,7 +130,7 @@
   }
   async function start() {
     const latest = loadNoteEntries();
-    const response = await fetch('data/journal.json');
+    const response = await fetch(new URL('data/journal.json', siteRoot));
     if (!response.ok) throw new Error('Journal unavailable');
     let entries = await response.json();
     const filter = element('div', 'journal-filter');
